@@ -1,0 +1,50 @@
+.city {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.panel {
+  width: 100%;
+  max-width: 28rem;
+  padding: 1rem;
+  border: 1px solid #eee;
+  border-radius: 1rem;
+}
+.hours {
+  display: flex;
+  overflow-x: auto;
+}
+.hour {
+  flex: 1;
+  min-width: 4.5em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.hour b {
+  color: white;
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.3rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.75rem;
+  background: #f8f9fb;
+  border-radius: 0.6rem;
+}
+.warning {
+  width: 100%;
+  max-width: 28rem;
+  padding: 1rem;
+  background: #fff0f0;
+  border-radius: 0.75rem;
+}

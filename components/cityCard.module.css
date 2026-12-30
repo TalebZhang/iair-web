@@ -1,0 +1,62 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+.citycard {
+  width: 100%;
+  max-width: 28rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: white;
+  color: #222;
+  box-shadow: 0 4px 16px rgba(0 0 0 / 0.15);
+}
+.top {
+  padding: 1rem;
+}
+.heading,
+.main,
+.pollutant,
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.title {
+  font-size: 1.1rem;
+}
+.remove {
+  border: 0;
+  background: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+.main {
+  margin: 0.75rem 0;
+}
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 5em;
+  padding: 0.5rem;
+  border-radius: 0.6rem;
+}
+.badge strong {
+  font-size: 2rem;
+}
+.label {
+  flex: 1;
+  font-size: 1.3rem;
+}
+.pollutant {
+  border-top: 1px solid rgba(0 0 0 / 0.15);
+  padding-top: 0.75rem;
+}
+.bottom {
+  padding: 0.75rem 1rem;
+}

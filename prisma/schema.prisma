@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Country {
+  code String @id
+  name String
+
+  cities City[]
+}
+model Setting {
+  userId  String @id
+  maxAqi  Int?
+  maxPm25 Float?
+}
+
+model City {
+  id String @id @default(cuid())
+
+  slug String
+  name String
+
+  lat Float
+  lng Float
+
+  country     Country @relation(fields: [countryCode], references: [code])
+  countryCode String
+
+  data      CityData?
+  favorites Favorite[]
+
+  @@unique([countryCode, slug], name: "country_city")
+}
+
+model CityData {
+  id String @id @default(cuid())
+
+  conditionId          Int?
+  condition            String?
+  conditionDescription String?
+
+  temperature     Float?
+  windSpeed       Float?
+  cloudPercentage Float?
+  humidity        Float?
+
+  pm25 Float?
+  pm10 Float?
+  aqi  Int?
+
+  sunrise   Int?
+  sunset    Int?
+  gmtOffset Int?
+
+  city   City   @relation(fields: [cityId], references: [id])
+  cityId String @unique
+
+  lastUpdate Int?
+}
+
+model Favorite {
+  userId  String
+  city    City    @relation(fields: [cityId], references: [id])
+  cityId  String
+  maxAqi  Int?
+  maxPm25 Float?
+  alerted Boolean @default(false)
+
+  @@id([userId, cityId])
+}
+model User {
+  id       String @id @default(cuid())
+  email    String @unique
+  password String
+}
+model PushDevice {
+  endpoint     String @id
+  userId       String
+  subscription String
+}
